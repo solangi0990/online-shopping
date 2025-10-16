@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FALAHMART | Home</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:#fdfdfd;color:#333}
+    header{background:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+    header img{width:140px}
+    nav a{margin:0 15px;text-decoration:none;color:#333;font-weight:600}
+    nav a:hover{color:#ff6600}
+    .hero{background:#ff6600;color:white;text-align:center;padding:50px 20px;font-size:1.8rem}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;padding:40px}
+    .product{background:#fff;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.08);text-align:center;padding:15px;transition:.3s}
+    .product:hover{transform:translateY(-8px)}
+    .product img{width:100%;height:220px;border-radius:10px;object-fit:cover}
+    .price{color:#ff6600;font-weight:bold;font-size:18px;margin:10px 0}
+    .btn{background:#ff6600;color:white;padding:10px 15px;border-radius:6px;text-decoration:none}
+    footer{text-align:center;padding:25px;border-top:2px solid #ff6600;margin-top:40px;background:#fff}
+    footer a{color:#ff6600;text-decoration:none;font-weight:600}
+  </style>
+</head>
+<script>
+(function(){
+  const WHATSAPP_PHONE = "923277073099"; // اپنا نمبر یہاں ڈالیں
+
+  // بنائیں اور insert کریں
+  function createAddToCartButton(info){
+    const btn = document.createElement('button');
+    btn.className = 'add-to-cart-inserted';
+    btn.type = 'button';
+    btn.innerText = 'Add to Cart';
+    // attach product info to dataset for click handler
+    if(info.name) btn.dataset.productName = info.name;
+    if(info.id) btn.dataset.productId = info.id;
+    if(info.price) btn.dataset.price = info.price;
+
+    btn.addEventListener('click', function(){
+      const name = btn.dataset.productName || 'Product';
+      const id = btn.dataset.productId || '';
+      const price = btn.dataset.productPrice || '';
+      const pageUrl = window.location.href;
+      const message = `Assalamualaikum!%0AI want to order:%0A- *${encodeURIComponent(name)}*%0A- ID: ${encodeURIComponent(id)}%0A- Price: ${encodeURIComponent(price)}%0AProduct page: ${encodeURIComponent(pageUrl)}`;
+      const url = `https://wa.me/${WHATSAPP_PHONE}?text=${message}`;
+      window.open(url, '_blank');
+    });
+
+    return btn;
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    // تلاش کریں ان anchors کو جو Daraz buy کے لئے ہوں
+    const darazLinks = Array.from(document.querySelectorAll('a')).filter(a=>{
+      const t = (a.innerText || '').toLowerCase();
+      return t.includes('daraz') || t.includes('buy on daraz') || a.href.includes('daraz');
+    });
+
+    darazLinks.forEach(link=>{
+      // product info -- اگر آپ کے HTML میں کسی جگہ product name ہو تو اسے نکال لیں
+      let name = '';
+      // کوشش کریں parent card یا شاخ میں .product-name تلاش کرنے کی
+      const parent = link.closest('.product-card') || link.parentElement;
+      if(parent) {
+        const pn = parent.querySelector('.product-name');
+        if(pn) name = pn.innerText.trim();
+      }
+      // اگر نام نہ ملا تو سے صفحہ کا title رکھ لیں
+      if(!name) name = document.title || '';
+
+      const btn = createAddToCartButton({name: name});
+      // link کے بعد بٹن insert کریں
+      link.insertAdjacentElement('afterend', btn);
+      // تھوڑا style لانے کے لیے
+      btn.style.marginLeft = '8px';
+      btn.style.padding = '6px 10px';
+      btn.style.cursor = 'pointer';
+    });
+  });
+})();
+</script>
+
+<body>
+  <header>
+    <img src="IMG_20250911_184347.jpg" alt="FALAHMART Logo">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">Welcome to FALAHMART — Trusted Online Store</section>
+
+  <section class="products">
+    <div class="product">
+      <img src="labubu.png" alt="Labubu Doll">
+      <h3>Labubu Doll</h3>
+      <p>Labubu Doll Blind Box V3 – From the officail Pop Mart collection,is time you get a new design to cllect!</p>
+      <p class="price">Rs. 1,800</p>
+      <a href="https://www.daraz.pk/shop/2ioyfvow/" class="btn">Buy on Daraz</a>
+    </div>
+
+    <div class="product">
+      <img src="aura.png" alt="Aura Watch">
+      <h3>Aura Watch</h3>
+      <p>Aura Watch 2025 New Arabic Aura Watch Black Modern Creative Design Waterproof Stainless Steel Chain Quartz Moement</p>
+      <p class="price">Rs. 1,750</p>
+      <a href="https://www.daraz.pk/shop/2ioyfvow/" class="btn">Buy on Daraz</a>
+    </div>
+
+    <div class="product">
+      <img src="coca.jpg" alt="Coca Coca Labubu Doll">
+      <h3>LABUBU Coca-cola</h3>
+      <p>LABUBU coca-cola Monster Keychain Plush Toy - Cute Collectibe Dollfor kids – Collectors / Bag Charm Gift (6.5 inch)</p>
+      <p class="price">Rs. 2,200</p>
+      <a href="https://www.daraz.pk/shop/2ioyfvow/" class="btn">Buy on Daraz</a>
+    </div>
+
+    <div class="product">
+      <img src="smart watch.png" alt="Smart Watch Seven 1">
+      <h3>Ultra 7 IN 1 SmartWatch</h3>
+      <p>Ultra 7 IN 1 SmartWatch 2.1 Inch Full HD Screen Series 8 Wireless Charging 7 Straps Waterproof</p>
+      <p class="price">Rs. 2,499</p>
+      <a href="https://www.daraz.pk/shop/2ioyfvow/" class="btn">Buy on Daraz</a>
+    </div>
+    <div class="product">
+      <img src="T900 Ultra.png" alt="Aura Watch">
+      <h3>T900 Ultra 2 BIG Smartwatch</h3>
+      <p>T900 Ultra 2 BIG Smartwath - 2.19" Infinite HD Display / Bluetooth Calling / Wireless Charging / Fitness & Sports Tracker (HiWatch Pro)</p>
+      <p class="price">Rs. 1,950</p>
+      <a href="https://www.daraz.pk/shop/2ioyfvow/" class="btn">Buy on Daraz</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>📞 WhatsApp: <a href="https://wa.me/923277073099">0327-7073099</a></p>
+    <p>🛒 Visit Store: <a href="https://www.daraz.pk/shop/2ioyfvow/">FALAHMART on Daraz</a></p>
+  </footer>
+</body>
+</html>
